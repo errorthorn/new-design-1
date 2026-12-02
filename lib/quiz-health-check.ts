@@ -74,7 +74,7 @@ export async function runQuizHealthCheck(): Promise<HealthCheck[]> {
   checks.push(
     missingTables.length === 0
       ? { key: "db_tables", label: "Database tables", status: "ok", detail: `All ${REQUIRED_TABLES.length} tables are reachable.` }
-      : { ...(tableProblem as HealthCheck), detail: `Cannot read: ${missingTables.join(", ")}. ${(tableProblem as HealthCheck | null)?.detail ?? ""}` }
+      : { ...(tableProblem as unknown as HealthCheck), detail: `Cannot read: ${missingTables.join(", ")}. ${(tableProblem as unknown as HealthCheck | null)?.detail ?? ""}` }
   );
 
   // 3. Database: columns on quizzes -----------------------------------------
